@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建阳仁德口腔门诊部 - 官方网站</title>
+    
+    <!-- 1. 核心库引入 -->
+    <!-- Tailwind CSS: 原子化样式框架 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper CSS: 轮播图样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Google Fonts: 引入思源黑体和无衬线字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- 2. 动画库引入 -->
+    <!-- GSAP & ScrollTrigger: 高级动画控制 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons: 矢量图标 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 3. 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                        serif: ['Noto Serif SC', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F0F5FA',
+                            100: '#E1EBF5',
+                            500: '#0B4E94', /* 仁德深蓝 - 核心主色 */
+                            600: '#083D75',
+                            900: '#041F3D',
+                        },
+                        accent: {
+                            400: '#20C997', /* 医疗绿 - 辅助色 */
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'card': '0 2px 20px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基础样式重置 */
+        body { background-color: #f3f4f6; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+        
+        /* 隐藏滚动条但保留功能 */
+        .no-scrollbar::-webkit-scrollbar { width: 6px; }
+        .no-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .no-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.1); border-radius: 20px; }
+        
+        /* Windows 11 风格浏览器外壳 */
+        .win-browser {
+            width: 1440px;
+            height: 900px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 浏览器标题栏 */
+        .win-header {
+            height: 40px;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            user-select: none;
+        }
+
+        .win-controls {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .win-btn {
+            width: 12px;
+            height: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .win-address-bar {
+            flex: 1;
+            margin: 0 20px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* 磨砂玻璃导航 */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* 激活状态的Tab导航 */
+        .tab-active {
+            border-left-color: #0B4E94;
+            background-color: #F0F5FA;
+            color: #0B4E94;
+        }
+
+        /* 文本两端对齐 */
+        .text-justify-custom {
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Windows Browser Shell -->
+    <div class="win-browser">
+        <!-- Window Title Bar -->
+        <div class="win-header">
+            <!-- Left: Tabs simulation -->
+            <div class="flex items-center gap-2">
+                <div class="w-32 h-8 bg-white rounded-t-lg border-t border-l border-r border-gray-200 flex items-center px-3 text-xs font-medium text-gray-700 translate-y-[5px]">
+                    <span class="truncate">建阳仁德口腔门诊部</span>
+                    <i data-lucide="x" class="w-3 h-3 ml-auto text-gray-400"></i>
+                </div>
+                <div class="w-4 h-4 text-gray-400 cursor-pointer"><i data-lucide="plus" class="w-4 h-4"></i></div>
+            </div>
+
+            <!-- Center: Address Bar -->
+            <div class="win-address-bar">
+                <i data-lucide="lock" class="w-3 h-3 mr-2 text-green-600"></i>
+                <span>rendekqmzb.cn</span>
+            </div>
+
+            <!-- Right: Windows Controls -->
+            <div class="win-controls">
+                <i data-lucide="minus" class="w-4 h-4 hover:bg-gray-200 rounded p-0.5 cursor-pointer"></i>
+                <i data-lucide="square" class="w-3.5 h-3.5 hover:bg-gray-200 rounded p-0.5 cursor-pointer"></i>
+                <i data-lucide="x" class="w-4 h-4 hover:bg-red-500 hover:text-white rounded p-0.5 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- Web Content Area -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar bg-white relative scroll-smooth" id="scroll-container">
+            
+            <!-- 1. Header Navigation (Sticky) -->
+            <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+                <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+                    <!-- Logo -->
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 bg-brand-500 rounded-lg flex items-center justify-center text-white shadow-lg group-hover:bg-brand-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-lg font-bold text-gray-900 leading-none">仁德口腔</span>
+                            <span class="text-[10px] text-gray-500 tracking-widest font-medium mt-1">RENDE DENTAL</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <nav class="hidden md:flex gap-10 text-sm font-medium text-gray-600">
+                        <a href="#home" class="hover:text-brand-500 transition-colors py-2 relative group">
+                            首页 <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#about-anchor" class="hover:text-brand-500 transition-colors py-2 relative group">
+                            关于我们 <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#doctors" class="hover:text-brand-500 transition-colors py-2 relative group">
+                            专家团队 <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#stores" class="hover:text-brand-500 transition-colors py-2 relative group">
+                            分院地址 <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#news" class="hover:text-brand-500 transition-colors py-2 relative group">
+                            新闻资讯 <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all group-hover:w-full"></span>
+                        </a>
+                    </nav>
+
+                    <!-- CTA Button -->
+                    <button class="bg-gray-900 hover:bg-brand-500 text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-lg hover:shadow-brand-500/30 flex items-center gap-2">
+                        <span>预约挂号</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 2. Hero Section (OpenAI Style Clean) -->
+            <section id="home" class="relative min-h-[640px] flex items-center justify-center overflow-hidden pt-10">
+                <div class="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Text Content -->
+                    <div class="order-2 lg:order-1 space-y-8 z-10">
+                        <div class="gsap-hero-text opacity-0 translate-y-8">
+                            <span class="text-brand-600 font-bold tracking-widest text-xs uppercase bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
+                                始于2009 · 专注口腔十二载
+                            </span>
+                        </div>
+                        <h1 class="gsap-hero-text text-5xl md:text-6xl font-bold text-gray-900 leading-[1.1] opacity-0 translate-y-8 tracking-tight">
+                            医者仁心，<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accent-400">重塑自信微笑。</span>
+                        </h1>
+                        <p class="gsap-hero-text text-lg text-gray-500 leading-relaxed max-w-lg opacity-0 translate-y-8 text-justify-custom">
+                            建阳仁德口腔门诊部，依托资深三甲专家团队，引入国际前沿数字化诊疗技术。以“诚信、正气、仁爱、医德”为准则，为您提供全生命周期的口腔健康管理方案。
+                        </p>
+                        <div class="gsap-hero-text flex gap-4 pt-4 opacity-0 translate-y-8">
+                            <a href="#about-intro" class="bg-brand-500 text-white px-8 py-3.5 rounded-lg font-medium hover:bg-brand-600 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                                了解品牌故事
+                            </a>
+                            <a href="#stores" class="px-8 py-3.5 rounded-lg font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all border border-gray-200">
+                                查找附近门店
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image -->
+                    <div class="order-1 lg:order-2 relative h-[500px] w-full gsap-hero-img opacity-0 scale-95">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-50 to-white rounded-3xl transform rotate-3 scale-105 z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop" 
+                             alt="Advanced Dental Clinic" 
+                             class="relative z-10 w-full h-full object-cover rounded-3xl shadow-2xl">
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 z-20 bg-white p-4 rounded-xl shadow-card flex items-center gap-3 border border-gray-100 animate-bounce-slow">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 font-bold uppercase">安全保障</div>
+                                <div class="text-sm font-bold text-gray-900">100% 无菌操作规范</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Intro Text (Elegant) -->
+            <section id="about-intro" class="py-24 bg-white relative">
+                <div class="max-w-4xl mx-auto px-8 text-center">
+                    <i data-lucide="quote" class="w-12 h-12 text-gray-200 mx-auto mb-8"></i>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10 font-serif">企业介绍</h2>
+                    
+                    <div class="prose prose-lg mx-auto text-gray-600 text-justify-custom space-y-6 leading-8">
+                        <p>夫医者，非仁爱不可托也；良医处世，不矜名，不计利，此其立德也。</p>
+                        <p>坚守一个信仰，牢记初心不动摇！仁德医疗（仁德口腔）成立于2009年，自诞生伊始，我们胸怀高远之志，诚信务实，大胆创新；峥嵘十二载，作为南平市口腔诊所，我们砥砺前行，铿锵奋进，持续践行健康美丽的事业。</p>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="#about-anchor" class="group inline-flex items-center gap-2 text-brand-500 font-semibold border-b-2 border-transparent hover:border-brand-500 transition-all pb-1 cursor-pointer">
+                            查看完整详情 <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Detailed About Section (Side Navigation) -->
+            <section id="about-anchor" class="py-24 bg-brand-50 border-t border-white">
+                <div class="max-w-7xl mx-auto px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                        
+                        <!-- Sticky Sidebar -->
+                        <div class="lg:col-span-3">
+                            <div class="sticky top-28 space-y-1">
+                                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4 px-4">关于仁德</h3>
+                                <button onclick="scrollToEl('company')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-l-4 border-transparent hover:bg-white hover:text-brand-500 transition-all text-gray-600 tab-active">公司概述</button>
+                                <button onclick="scrollToEl('branches')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-l-4 border-transparent hover:bg-white hover:text-brand-500 transition-all text-gray-600">分支机构</button>
+                                <button onclick="scrollToEl('history')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-l-4 border-transparent hover:bg-white hover:text-brand-500 transition-all text-gray-600">发展历程</button>
+                                <button onclick="scrollToEl('partners')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-l-4 border-transparent hover:bg-white hover:text-brand-500 transition-all text-gray-600">合作伙伴</button>
+                                <button onclick="scrollToEl('contact')" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium border-l-4 border-transparent hover:bg-white hover:text-brand-500 transition-all text-gray-600">联系我们</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="lg:col-span-9 space-y-24">
+                            
+                            <!-- Company Overview -->
+                            <div id="company" class="scroll-mt-28">
+                                <h4 class="text-2xl font-bold text-gray-900 mb-6">公司概述</h4>
+                                <div class="bg-white p-10 rounded-2xl shadow-card border border-gray-100">
+                                    <div class="text-gray-600 leading-relaxed text-justify-custom space-y-4 mb-8">
+                                        <p>建阳仁德口腔门诊部由原建阳市立医院原口腔科退休主任组建专业的医疗团队在2009年成立。秉承“精准医疗·品质服务”理念，专注于全周期口腔健康管理。</p>
+                                        <p>仁德医疗（仁德口腔）所有医疗项目中国财险全国联保。依托CBCT三维影像、CAD/ CAM即刻修复及3D打印技术，实现精准诊断与个性化诊疗。</p>
+                                    </div>
+                                    <!-- Dynamic Data Stats -->
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-gray-100">
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-brand-500 mb-1"><span class="count-up" data-target="12">0</span>+</div>
+                                            <div class="text-xs text-gray-400 font-medium uppercase">年品牌沉淀</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-brand-500 mb-1"><span class="count-up" data-target="8">0</span></div>
+                                            <div class="text-xs text-gray-400 font-medium uppercase">家连锁门诊</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-brand-500 mb-1"><span class="count-up" data-target="70">0</span>+</div>
+                                            <div class="text-xs text-gray-400 font-medium uppercase">专业医护团队</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-brand-500 mb-1"><span class="count-up" data-target="100">0</span>%</div>
+                                            <div class="text-xs text-gray-400 font-medium uppercase">客户满意度</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Branches Map -->
+                            <div id="branches" class="scroll-mt-28">
+                                <h4 class="text-2xl font-bold text-gray-900 mb-6">南平分支分布</h4>
+                                <div class="group relative aspect-[2/1] overflow-hidden rounded-2xl bg-gray-200">
+                                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?q=80&w=2662&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Map Placeholder">
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all flex items-center justify-center">
+                                        <button class="bg-white/90 backdrop-blur text-gray-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg opacity-100 group-hover:opacity-0 transition-opacity">
+                                            查看详细地图
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- History Timeline Swiper -->
+                            <div id="history" class="scroll-mt-28">
+                                <h4 class="text-2xl font-bold text-gray-900 mb-6">发展历程</h4>
+                                <div class="swiper historySwiper h-auto">
+                                    <div class="swiper-wrapper">
+                                        <!-- Slide 1 -->
+                                        <div class="swiper-slide h-auto">
+                                            <div class="bg-white p-8 rounded-xl border border-gray-100 h-full flex flex-col hover:shadow-lg transition-shadow">
+                                                <span class="text-4xl font-bold text-brand-100 mb-4 block">2009</span>
+                                                <h5 class="text-lg font-bold text-gray-900 mb-2">仁德起航</h5>
+                                                <p class="text-gray-500 text-sm">由原市立医院主任组建团队，仁德口腔正式成立。</p>
+                                            </div>
+                                        </div>
+                                        <!-- Slide 2 -->
+                                        <div class="swiper-slide h-auto">
+                                            <div class="bg-white p-8 rounded-xl border border-gray-100 h-full flex flex-col hover:shadow-lg transition-shadow">
+                                                <span class="text-4xl font-bold text-brand-100 mb-4 block">2015</span>
+                                                <h5 class="text-lg font-bold text-gray-900 mb-2">技术革新</h5>
+                                                <p class="text-gray-500 text-sm">引入CBCT及数字化种植技术，诊疗水平全面升级。</p>
+                                            </div>
+                                        </div>
+                                        <!-- Slide 3 -->
+                                        <div class="swiper-slide h-auto">
+                                            <div class="bg-white p-8 rounded-xl border border-gray-100 h-full flex flex-col hover:shadow-lg transition-shadow">
+                                                <span class="text-4xl font-bold text-brand-100 mb-4 block">2018</span>
+                                                <h5 class="text-lg font-bold text-gray-900 mb-2">品牌升级</h5>
+                                                <p class="text-gray-500 text-sm">确立“精专口腔，诚树口碑”宗旨，扩大护理团队。</p>
+                                            </div>
+                                        </div>
+                                        <!-- Slide 4 -->
+                                        <div class="swiper-slide h-auto">
+                                            <div class="bg-white p-8 rounded-xl border border-gray-100 h-full flex flex-col hover:shadow-lg transition-shadow">
+                                                <span class="text-4xl font-bold text-brand-100 mb-4 block">2021</span>
+                                                <h5 class="text-lg font-bold text-gray-900 mb-2">区域连锁</h5>
+                                                <p class="text-gray-500 text-sm">南平地区连锁门店扩展至8家，服务更多市民。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Custom Scrollbar -->
+                                    <div class="w-full h-1 bg-gray-200 mt-6 rounded-full overflow-hidden">
+                                        <div class="swiper-pagination-progressbar-fill bg-brand-500 h-full w-0"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Partners Grid -->
+                            <div id="partners" class="scroll-mt-28">
+                                <h4 class="text-2xl font-bold text-gray-900 mb-6">战略合作伙伴</h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <div class="h-24 bg-white border border-gray-100 rounded-lg flex items-center justify-center grayscale hover:grayscale-0 transition-all hover:shadow-lg hover:border-brand-200">
+                                        <span class="font-bold text-gray-400">Straumann</span>
+                                    </div>
+                                    <div class="h-24 bg-white border border-gray-100 rounded-lg flex items-center justify-center grayscale hover:grayscale-0 transition-all hover:shadow-lg hover:border-brand-200">
+                                        <span class="font-bold text-gray-400">Invisalign</span>
+                                    </div>
+                                    <div class="h-24 bg-white border border-gray-100 rounded-lg flex items-center justify-center grayscale hover:grayscale-0 transition-all hover:shadow-lg hover:border-brand-200">
+                                        <span class="font-bold text-gray-400">3M Dental</span>
+                                    </div>
+                                    <div class="h-24 bg-white border border-gray-100 rounded-lg flex items-center justify-center grayscale hover:grayscale-0 transition-all hover:shadow-lg hover:border-brand-200">
+                                        <span class="font-bold text-gray-400">Kavo</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Card -->
+                            <div id="contact" class="scroll-mt-28">
+                                <h4 class="text-2xl font-bold text-gray-900 mb-6">联系方式</h4>
+                                <div class="bg-white rounded-2xl shadow-card overflow-hidden flex flex-col md:flex-row min-h-[280px]">
+                                    <!-- Left Blue -->
+                                    <div class="bg-brand-900 text-white p-8 md:w-2/5 flex flex-col justify-between relative overflow-hidden">
+                                        <div class="z-10">
+                                            <h5 class="text-xl font-bold mb-1">建阳仁德口腔门诊部</h5>
+                                            <p class="text-brand-200 text-xs tracking-widest uppercase">RenDe Dental Clinic</p>
+                                        </div>
+                                        <div class="z-10 mt-8 space-y-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+                                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="text-xs text-brand-200">咨询热线</div>
+                                                    <div class="text-xl font-bold">177-2068-9953</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Decorative BG -->
+                                        <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-brand-600 rounded-full blur-3xl opacity-50"></div>
+                                    </div>
+                                    <!-- Right White -->
+                                    <div class="p-8 md:w-3/5 flex flex-col justify-center space-y-6">
+                                        <div class="flex items-start gap-4 group cursor-pointer">
+                                            <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-brand-50 group-hover:text-brand-500 transition-colors">
+                                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-gray-400 mb-1">门诊地址</p>
+                                                <p class="text-gray-800 font-medium">南平市建阳区潭城街道人民路39号三环大厦102号店</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-4 group cursor-pointer">
+                                            <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400 group-hover:bg-brand-50 group-hover:text-brand-500 transition-colors">
+                                                <i data-lucide="mail" class="w-5 h-5"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-gray-400 mb-1">电子邮箱</p>
+                                                <p class="text-gray-800 font-medium">2776498881@qq.com</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Doctors Section -->
+            <section id="doctors" class="py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-8">
+                    <div class="flex justify-between items-end mb-12">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">仁德名医馆</h2>
+                            <p class="text-gray-500">硕博领衔 · 15年+临床经验 · 专科专治</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="doc-prev w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+                            <button class="doc-next w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="swiper doctorSwiper pb-12">
+                        <div class="swiper-wrapper">
+                            <!-- Card 1 -->
+                            <div class="swiper-slide">
+                                <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-100 group">
+                                    <div class="aspect-[4/5] overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1964&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Dr.">
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-lg font-bold text-gray-900">张主任</h3>
+                                        <p class="text-brand-500 text-sm font-medium mb-2">副主任医师 / 种植专家</p>
+                                        <p class="text-xs text-gray-500 line-clamp-2">擅长微创种植、即刻修复、复杂牙列缺损重建。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="swiper-slide">
+                                <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-100 group">
+                                    <div class="aspect-[4/5] overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Dr.">
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-lg font-bold text-gray-900">李医师</h3>
+                                        <p class="text-brand-500 text-sm font-medium mb-2">正畸科主任</p>
+                                        <p class="text-xs text-gray-500 line-clamp-2">隐形矫治认证医师，擅长青少年及成人错颌畸形矫治。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="swiper-slide">
+                                <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-100 group">
+                                    <div class="aspect-[4/5] overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Dr.">
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-lg font-bold text-gray-900">王医师</h3>
+                                        <p class="text-brand-500 text-sm font-medium mb-2">儿牙专家</p>
+                                        <p class="text-xs text-gray-500 line-clamp-2">专注儿童口腔预防保健，小儿经络推拿。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 4 -->
+                            <div class="swiper-slide">
+                                <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-100 group">
+                                    <div class="aspect-[4/5] overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Dr.">
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-lg font-bold text-gray-900">陈医师</h3>
+                                        <p class="text-brand-500 text-sm font-medium mb-2">美学修复医师</p>
+                                        <p class="text-xs text-gray-500 line-clamp-2">擅长DSD微笑设计，全瓷牙贴面。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Stores Section (Dark Theme) -->
+            <section id="stores" class="py-24 bg-brand-900 text-white relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+                <div class="absolute top-0 right-0 w-96 h-96 bg-brand-500 rounded-full blur-[100px] opacity-20"></div>
+
+                <div class="max-w-7xl mx-auto px-8 relative z-10">
+                    <h2 class="text-3xl font-bold mb-10">连锁布局 · 服务全城</h2>
+                    
+                    <div class="swiper storeSwiper !overflow-visible">
+                        <div class="swiper-wrapper">
+                            <!-- Loop script for demo stores -->
+                            <script>
+                                for(let i=1; i<=8; i++) {
+                                    document.write(`
+                                    <div class="swiper-slide">
+                                        <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl overflow-hidden hover:bg-white/10 transition-all group">
+                                            <div class="h-40 bg-gray-800 relative">
+                                                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity" alt="Store">
+                                                <div class="absolute top-2 right-2 bg-brand-500 text-xs px-2 py-1 rounded">No.${i}</div>
+                                            </div>
+                                            <div class="p-5">
+                                                <h4 class="text-lg font-bold mb-1">仁德第${i}门诊</h4>
+                                                <p class="text-gray-400 text-xs mb-4">南平市建阳区核心商圈...</p>
+                                                <div class="w-full h-px bg-white/10 mb-4"></div>
+                                                <button class="text-accent-400 text-xs font-bold uppercase tracking-wider flex items-center gap-1 hover:gap-2 transition-all">
+                                                    导航前往 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `);
+                                }
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. News Section (Clean Grid) -->
+            <section id="news" class="py-24 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-8">
+                    <div class="flex justify-between items-center mb-10">
+                        <h2 class="text-3xl font-bold text-gray-900">新闻资讯</h2>
+                        <a href="#" class="text-sm font-medium text-brand-500 hover:text-brand-600">全部动态 -></a>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- News 1 -->
+                        <div class="group cursor-pointer">
+                            <div class="overflow-hidden rounded-xl mb-4 relative aspect-video">
+                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="News">
+                                <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-brand-600">公益活动</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-brand-500 transition-colors">仁德医疗开展“小小牙医”公益体验活动</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2">为普及儿童口腔健康知识，仁德口腔近日邀请了50组家庭参与...</p>
+                        </div>
+
+                        <!-- News 2 -->
+                        <div class="group cursor-pointer">
+                            <div class="overflow-hidden rounded-xl mb-4 relative aspect-video">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="News">
+                                <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-brand-600">学术前沿</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-brand-500 transition-colors">专家团队受邀参加省口腔医学年会</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2">分享数字化种植最新案例，与全省专家共话行业未来...</p>
+                        </div>
+
+                        <!-- News 3 -->
+                        <div class="group cursor-pointer">
+                            <div class="overflow-hidden rounded-xl mb-4 relative aspect-video">
+                                <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="News">
+                                <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-brand-600">企业荣誉</div>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-brand-500 transition-colors">荣获“南平市守合同重信用企业”</h3>
+                            <p class="text-sm text-gray-500 line-clamp-2">诚信经营，规范管理，仁德口腔再获殊荣...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Footer -->
+            <footer class="bg-white border-t border-gray-200 pt-16 pb-12">
+                <div class="max-w-7xl mx-auto px-8">
+                    <!-- Honors List -->
+                    <div class="flex flex-wrap gap-4 mb-12 justify-center border-b border-gray-100 pb-12">
+                        <span class="px-4 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-600 border border-gray-200">共青团南平市委青年文明号</span>
+                        <span class="px-4 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-600 border border-gray-200">南平市五四红旗团支部</span>
+                        <span class="px-4 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-600 border border-gray-200">建阳区巾帼红旗岗</span>
+                        <span class="px-4 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-600 border border-gray-200">守合同重信用企业</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+                        <p>&copy; 2023 建阳仁德口腔门诊部 All Rights Reserved.</p>
+                        <div class="flex gap-4 mt-4 md:mt-0">
+                            <a href="#" class="hover:text-brand-500">隐私协议</a>
+                            <a href="#" class="hover:text-brand-500">免责声明</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        // 1. 初始化图标
+        lucide.createIcons();
+
+        // 2. Swiper 初始化
+        const historySwiper = new Swiper(".historySwiper", {
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            breakpoints: {
+                768: { slidesPerView: 3, spaceBetween: 30 }
+            }
+        });
+
+        const doctorSwiper = new Swiper(".doctorSwiper", {
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            navigation: {
+                nextEl: ".doc-next",
+                prevEl: ".doc-prev",
+            },
+            breakpoints: {
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 4, spaceBetween: 30 },
+            }
+        });
+
+        const storeSwiper = new Swiper(".storeSwiper", {
+            slidesPerView: 1.2,
+            spaceBetween: 20,
+            breakpoints: {
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 4, spaceBetween: 30 },
+            }
+        });
+
+        // 3. GSAP 动画逻辑 (OpenAI Style Fade In)
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Text Stagger
+        gsap.to(".gsap-hero-text", {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // Hero Image Scale
+        gsap.to(".gsap-hero-img", {
+            scale: 1,
+            opacity: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            delay: 0.5
+        });
+
+        // 4. 数字滚动逻辑 (Count Up)
+        const counters = document.querySelectorAll('.count-up');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                scroller: "#scroll-container", // 指向外壳的滚动容器
+                start: "top 85%",
+                once: true,
+                onEnter: () => {
+                    let count = 0;
+                    const increment = target / 50; // 速度控制
+                    const updateCount = () => {
+                        count += increment;
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count);
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                }
+            });
+        });
+
+        // 5. 侧边栏导航联动与平滑滚动
+        function scrollToEl(id) {
+            const container = document.getElementById('scroll-container');
+            const element = document.getElementById(id);
+            const offset = 120; // Header height + padding
+
+            // 简单的平滑滚动实现
+            const elementPosition = element.getBoundingClientRect().top;
+            const containerPosition = container.getBoundingClientRect().top;
+            const offsetPosition = elementPosition - containerPosition + container.scrollTop - offset;
+
+            container.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+
+            // 更新Active状态
+            updateActiveTab(id);
+        }
+
+        function updateActiveTab(id) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                if(btn.onclick.toString().includes(id)) {
+                    btn.classList.add('tab-active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
